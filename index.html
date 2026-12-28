@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07110d"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>Архив фанфиков</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#07110d;color:#e8f3ee;font:16px system-ui,sans-serif;padding:env(safe-area-inset-top) 12px 200px}
+main,header,dialog{max-width:700px;margin:auto}button,input,select,textarea{font:inherit;color:#e8f3ee;background:#10251b;border:1px solid #1b3a2d;border-radius:11px;padding:10px;min-width:0}
+input,textarea,select{width:100%}button.p{background:#1f7a5c}.row{display:flex;gap:7px;margin:8px 0}.row>button{white-space:nowrap}
+.s{white-space:pre-wrap;line-height:1.65;padding:10px;border:1px solid transparent;border-radius:13px;margin:5px 0}.s.on{border-color:#34b386;background:#34b38622}
+.m{background:#0e1e18;margin-right:12%}.me{margin:5px 0 5px 12%}b{color:#34b386}
+footer{position:fixed;left:0;right:0;bottom:0;background:#07110d;border-top:1px solid #34b386;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+dialog{background:#0e1e18;color:inherit;border:1px solid #34b386;border-radius:16px;width:94%}textarea{min-height:200px}
+</style></head><body>
+<header><h2>🐍 Архив фанфиков</h2>
+<div class="row"><select id="story"></select><button id="addStory">+ Фанфик</button></div>
+<div class="row"><select id="chap"></select><button id="add" class="p">+ Глава</button></div>
+<div class="row"><button id="edit">✏️ Изменить</button><button id="del">🗑 Удалить</button><button id="voices">🎙 Голоса</button><button id="bk">💾 Копия</button></div></header>
+<main id="text"></main>
+<footer><div id="status" style="font-size:13px;color:#91b2a4">Нажми ▶ или на абзац</div>
+<div class="row"><button id="prev">⏮</button><button id="play" class="p" style="flex:1">▶</button><button id="next">⏭</button>
+<select id="rate" style="width:90px"><option value=".9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.35">1.35×</option></select></div></footer>
+<dialog id="ed"><input id="title" placeholder="Название главы"><p><textarea id="body" placeholder="Текст. Чат: строка Чат «Название», дальше Панси: сообщение"></textarea></p><div class="row"><button id="cancel">Отмена</button><button id="save" class="p">Сохранить</button></div></dialog>
+<dialog id="vd"><p>Первый запуск голоса скачивает около 60 МБ, лучше по Wi‑Fi.</p><div id="vlist"></div><div class="row"><button id="vclose" class="p">Готово</button></div></dialog>
+<dialog id="bd"><div class="row"><button id="exp" class="p">Скачать копию</button></div><p>Восстановить из файла:</p><input type="file" id="imp" accept=".json,application/json"><div class="row"><button id="bclose">Закрыть</button></div></dialog>
+<script src="app.js"></script></body></html>
